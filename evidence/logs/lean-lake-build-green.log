@@ -1,0 +1,18 @@
+⚠ [2/8] Replayed Lemmastep.InequalStep
+warning: ././././Lemmastep/InequalStep.lean:20:8: declaration uses 'sorry'
+warning: ././././Lemmastep/InequalStep.lean:24:8: declaration uses 'sorry'
+⚠ [3/8] Replayed Lemmastep.ListStep
+warning: ././././Lemmastep/ListStep.lean:37:8: declaration uses 'sorry'
+warning: ././././Lemmastep/ListStep.lean:49:8: declaration uses 'sorry'
+warning: ././././Lemmastep/ListStep.lean:54:8: declaration uses 'sorry'
+⚠ [4/8] Replayed Lemmastep.MutexInduct
+warning: ././././Lemmastep/MutexInduct.lean:18:8: declaration uses 'sorry'
+⚠ [5/8] Replayed Lemmastep.NatStep
+warning: ././././Lemmastep/NatStep.lean:34:8: declaration uses 'sorry'
+⚠ [6/8] Replayed Lemmastep.MapStep
+warning: ././././Lemmastep/MapStep.lean:17:8: declaration uses 'sorry'
+warning: ././././Lemmastep/MapStep.lean:21:8: declaration uses 'sorry'
+warning: ././././Lemmastep/MapStep.lean:26:8: declaration uses 'sorry'
+⚠ [7/8] Replayed Lemmastep.TreeStep
+warning: ././././Lemmastep/TreeStep.lean:29:8: declaration uses 'sorry'
+Build completed successfully.

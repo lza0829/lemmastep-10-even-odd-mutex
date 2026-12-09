@@ -112,7 +112,9 @@ ENTRIES: list[dict[str, Any]] = [
         "锚": "even_odd_mutex_gap",
         "标题": "偶奇互斥卡点",
         "角色": "主条目",
-        "期望收口": False,
+        # 第 10 步：互斥已由 MutexInduct.lean 真证明收口（既偶又奇推出 False），
+        # 证册期望随之切换；E07 演练按「随证册期望收口切换」转为核对已收口。
+        "期望收口": True,
     },
 ]
 

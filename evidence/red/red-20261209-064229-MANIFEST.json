@@ -1,0 +1,17 @@
+{
+  "phase": "red",
+  "ts": "20261209-064229",
+  "base": "http://127.0.0.1:13010",
+  "files": [
+    "/workspace/evidence/red/red-20261209-064229-health.json",
+    "/workspace/evidence/red/red-20261209-064229-status.json",
+    "/workspace/evidence/red/red-20261209-064229-drills.json",
+    "/workspace/evidence/red/red-20261209-064229-gaps.json",
+    "/workspace/evidence/red/red-20261209-064229-catalog.json",
+    "/workspace/evidence/red/red-20261209-064229-check.json",
+    "/workspace/evidence/red/red-20261209-064229-drill-all.json",
+    "/workspace/evidence/red/red-20261209-064229-drill-E07.json",
+    "/workspace/evidence/red/red-20261209-064229-export.json",
+    "/workspace/evidence/red/red-20261209-064229-export-summary.txt"
+  ]
+}

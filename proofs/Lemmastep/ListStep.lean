@@ -30,7 +30,8 @@ theorem length_append {α : Type} (xs ys : L α) :
   induction xs with
   | nil => simp [append, length]
   | cons x xs ih =>
-      simp [append, length, ih, Nat.add_assoc]
+      simp [append, length, ih]
+      omega
 
 /-- 辅助：反转与拼接（对合卡点依赖；底座先留缺口逼补辅证） -/
 theorem reverse_append_gap {α : Type} (xs ys : L α) :

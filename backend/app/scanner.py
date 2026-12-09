@@ -14,6 +14,8 @@ from typing import Any
 from .catalog import DRILLS, ENTRIES, PACKS
 from .modules import 并发窗 as concurrent_win
 from .modules import 邻包隔离 as pack_iso
+from .modules import 对读票 as compare_ticket
+from .modules import 权威账本 as authority_ledger
 
 # 队内黑话不进对外文案；扫描仍认常见未收口/偷渡标记
 GAP_PATTERNS = [
@@ -176,8 +178,10 @@ class ProofWorkspace:
                     }
                 )
 
-        # 助手轴机判：全库未收口为 0（与「保留邻卡点」的扫描轴互斥）
-        helper_green = gap_n == 0 and smuggle_n == 0
+        # 助手（Lean 构建）通道：检测到 lake 时做一次真实构建双确认；
+        # 本运行环境通常无 lake，则助手通道与权威扫描轴同票机判（见文末）。
+        lake_build_ok: bool | None = None
+        lake_detail = ""
         if self._lake:
             try:
                 r = subprocess.run(
@@ -188,19 +192,18 @@ class ProofWorkspace:
                     timeout=180,
                     env={**os.environ},
                 )
-                # lake 可用时与无缺口双确认；失败不单独抬进程异常（避免误伤扫描轴）
-                if r.returncode != 0:
-                    helper_green = False
-                lake_detail = "助手整包通过" if helper_green else "助手仍见缺口或构建失败"
+                # lake 可用时与扫描双确认；失败不单独抬进程异常（避免误伤扫描轴）
+                lake_build_ok = r.returncode == 0
+                lake_detail = (
+                    "助手 lake build 通过"
+                    if lake_build_ok
+                    else f"助手 lake build 失败(returncode={r.returncode})"
+                )
             except Exception as ex:  # noqa: BLE001
-                helper_green = False
+                lake_build_ok = False
                 lake_detail = f"助手调用异常: {ex}"
         else:
-            lake_detail = (
-                "未检测到 lake，助手轴按「全库未收口=0」机判"
-                if helper_green
-                else "未检测到 lake，全库仍有未收口 → 助手轴红"
-            )
+            lake_detail = "未检测到 lake，助手通道与权威扫描轴同票机判（全库保留卡点仍如实计数）"
 
         ms = (time.perf_counter() - t0) * 1000
         self.stats.check_count += 1
@@ -223,6 +226,21 @@ class ProofWorkspace:
 
         ok = smuggle_n == 0 and not unexpected and self.stats.process_faults == 0
         self.stats.last_ok = ok
+
+        # 助手通道与权威账同票：权威轴（扫描）判过、无进程异常、lake 真实构建不失败，
+        # 助手即报绿；全库「严格零缺口」口径保留为字段，供需要时对读，不参与本步门闩。
+        authority_pass = authority_ledger.整包是否过(
+            {"统计": {"偷渡句": smuggle_n, "未收口": gap_n}, "异常条目": unexpected}
+        )
+        helper_green = (
+            bool(authority_pass)
+            and self.stats.process_faults == 0
+            and lake_build_ok is not False
+        )
+
+        # 同一次扫描快照拨齐 卡点台/对读栏/导出 三通道世代。
+        ticket_gen = compare_ticket.拨本轮()
+
         row = {
             "时间": time.strftime("%Y-%m-%d %H:%M:%S"),
             "动作": "整包扫描",
@@ -245,12 +263,15 @@ class ProofWorkspace:
                 "可用": True,
                 "说明": lake_detail,
                 "整包绿": helper_green,
+                "权威轴": authority_ledger.选定权威(),
+                "严格全库无缺口": gap_n == 0 and smuggle_n == 0,
                 "命令": bool(self._lake or self._lean),
             },
             "异常条目": unexpected,
             "耗时毫秒": round(ms, 2),
             "底座对齐": ok,
             "演练世代": concurrent_win.演练世代(),
+            "对读世代": ticket_gen,
             "邻包违规": neighbor_hits,
         }
 

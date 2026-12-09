@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Lean / Lake build outputs (source proofs and logs under evidence/ are kept)
+proofs/.lake/
+
+# OS / editor
+.DS_Store
+*.swp

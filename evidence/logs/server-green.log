@@ -1,0 +1,16 @@
+INFO:     Started server process [2765]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:13010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48422 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59512 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59514 - "POST /api/drill/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "GET /api/drills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59530 - "POST /api/check/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59534 - "GET /api/gaps HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59538 - "GET /api/export/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59552 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2765]

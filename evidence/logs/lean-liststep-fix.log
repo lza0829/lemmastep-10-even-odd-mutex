@@ -1,0 +1,5 @@
+⚠ [2/2] Built Lemmastep.ListStep
+warning: ././././Lemmastep/ListStep.lean:37:8: declaration uses 'sorry'
+warning: ././././Lemmastep/ListStep.lean:49:8: declaration uses 'sorry'
+warning: ././././Lemmastep/ListStep.lean:54:8: declaration uses 'sorry'
+Build completed successfully.

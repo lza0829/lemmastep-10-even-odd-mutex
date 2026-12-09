@@ -241,4 +241,7 @@ def export_summary():
 def time_str() -> str:
     import time
 
-    return time.strftime("%Y-%m-%d %H:%M:%S")
+    # 毫秒精度：多轮扫描/导出的时间戳可分（gate_harness 要求轮次时间戳唯一），
+    # 红态/绿态导出也能凭时间戳与毫秒序明确区分。
+    t = time.time()
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + f".{int(t * 1000) % 1000:03d}"
